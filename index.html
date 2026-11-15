@@ -1,0 +1,91 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183d46">
+<title>Pharmacy Workspace — Prototype</title>
+<style>
+:root{--bg:#f3f7f6;--surface:#fff;--ink:#19343a;--muted:#71858a;--line:#e2ece9;--teal:#1d6b68;--mint:#dff1eb;--soft:#edf5f2;--shadow:0 8px 28px #183d4610}
+body.dark{--bg:#101e22;--surface:#1a2b30;--ink:#e6f0ed;--muted:#9bb0ad;--line:#2b4146;--teal:#83c9b6;--mint:#29453f;--soft:#23383c;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:20px 20px 94px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:var(--teal);color:white;display:grid;place-items:center;font-size:23px}.brand b{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
+.actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 13px}.primary{background:var(--teal);color:white;border-color:var(--teal)}.hero{background:linear-gradient(120deg,#183d46,#276b68);color:white;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}.hero small{color:#c1ded6;letter-spacing:1.5px}.hero h1{font-size:26px;margin:8px 0 5px}.hero p{margin:0;color:#d5e7e2;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#ffffff19;border:1px solid #ffffff20;border-radius:14px;padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:#d5e7e2}
+.search{display:flex;gap:9px;margin:18px 0}.search input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:var(--ink);outline:none}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:var(--ink);min-height:95px}.tile .emoji{font-size:21px;display:block;margin-bottom:8px}.tile b{font-size:13px;display:block}.tile small{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:var(--surface);color:var(--muted);font-size:12px}.chip.active{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.linkcard{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:var(--shadow)}.linktop{display:flex;justify-content:space-between;gap:8px}.linktitle{font-weight:650}.linkdesc{font-size:12px;color:var(--muted);margin:5px 0 10px}.tag{display:inline-block;background:var(--soft);color:var(--teal);padding:4px 8px;border-radius:7px;font-size:10px;margin:2px 3px 2px 0}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.smallbtn{border:0;background:transparent;color:var(--teal);padding:5px;font-size:12px}.star{border:0;background:transparent;color:#d19a30;font-size:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4}.navinner{max-width:650px;width:100%;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}.navitem{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;min-width:55px}.navitem span{font-size:19px}.navitem.active{color:var(--teal);font-weight:700}
+.page{display:none}.page.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+.modal{display:none;position:fixed;inset:0;background:#07191dcc;z-index:10;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(100%,560px);background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:20px;max-height:90vh;overflow:auto}.sheet h2{margin:0 0 14px}.field{display:grid;gap:5px;margin:11px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.field textarea{min-height:65px}.formrow{display:flex;gap:9px}.formrow>*{flex:1}.sheetactions{display:flex;gap:8px;margin-top:15px}.sheetactions button{flex:1}
+@media(min-width:750px){.app{padding-top:28px}.hero{padding:28px}.hero h1{font-size:32px}.quick{grid-template-columns:repeat(6,1fr)}.links{grid-template-columns:repeat(3,1fr)}nav{position:static;background:transparent;border:0;margin-top:25px}.navinner{background:var(--surface);border:1px solid var(--line);border-radius:16px}.app{padding-bottom:25px}.modal{align-items:center}.sheet{border-radius:22px}}
+@media(max-width:390px){.quick{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}.hero h1{font-size:23px}}
+</style></head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✚</div><div><b>Pharmacy Workspace</b><small>TEAM LINK HUB · PROTOTYPE</small></div></div><div class="actions"><button class="iconbtn" onclick="toggleTheme()" aria-label="Dark mode">◐</button><button class="iconbtn" onclick="showPage('settings')">⚙</button></div></header>
+<main>
+<section class="page active" id="dashboard">
+<div class="hero"><small>PHARMACY TEAM WORKSPACE</small><h1>Good work starts here.</h1><p>Satu tempat untuk seluruh akses dan referensi pekerjaan tim farmasi.</p><div class="stats"><div class="stat"><strong id="totalCount">6</strong><span>Total links</span></div><div class="stat"><strong id="favCount">2</strong><span>Favorites</span></div><div class="stat"><strong id="catCount">6</strong><span>Categories</span></div></div></div>
+<div class="search"><input id="search" placeholder="Cari link, kategori, atau tag..." oninput="renderLinks()"><button class="btn primary" onclick="openModal()">＋</button></div>
+<div class="sectionhead"><h2>Quick access</h2><span class="muted">Kategori pekerjaan</span></div><div class="quick" id="quickCats"></div>
+<div class="sectionhead"><h2>Recently used</h2><span class="muted">Terakhir dibuka</span></div><div class="links" id="recentLinks"></div>
+<div class="sectionhead"><h2>All links</h2><button class="smallbtn" onclick="showPage('links')">Lihat semua →</button></div><div class="filters" id="dashFilters"></div><div class="links" id="dashLinks"></div>
+</section>
+<section class="page" id="links"><div class="sectionhead"><h2>All links</h2><button class="btn primary" onclick="openModal()">＋ Add link</button></div><div class="search"><input id="allSearch" placeholder="Cari tautan..." oninput="renderLinks()"></div><div class="filters" id="allFilters"></div><div class="links" id="allLinks"></div></section>
+<section class="page" id="categories"><div class="sectionhead"><h2>Categories</h2><button class="btn primary" onclick="addCategory()">＋ Kategori</button></div><div class="quick" id="categoryGrid"></div></section>
+<section class="page" id="favorites"><div class="sectionhead"><h2>Favorites</h2><span class="muted">Akses prioritas</span></div><div class="links" id="favoriteLinks"></div></section>
+<section class="page" id="recent"><div class="sectionhead"><h2>Recently used</h2><span class="muted">Riwayat lokal prototype</span></div><div class="links" id="historyLinks"></div></section>
+<section class="page" id="settings"><div class="sectionhead"><h2>Settings & team</h2></div><div class="linkcard"><b>Workspace settings</b><p class="linkdesc">Prototype saat ini berjalan di browser perangkat ini. Koneksi cloud dan akun anggota tim belum diaktifkan.</p><span class="tag">Cloud: planned</span><span class="tag">Team access: planned</span></div><div class="sectionhead"><h2>Backup & restore</h2></div><div class="linkcard"><p class="linkdesc">Ekspor data contoh/tautan yang kamu tambahkan ke file JSON. Simpan file backup di tempat aman.</p><button class="btn" onclick="exportData()">↓ Export JSON</button> <label class="btn">↑ Import JSON<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><div class="sectionhead"><h2>Appearance</h2></div><div class="linkcard"><button class="btn" onclick="toggleTheme()">◐ Toggle dark mode</button></div></section>
+</main>
+<nav><div class="navinner"><button class="navitem active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button><button class="navitem" data-page="links" onclick="showPage('links')"><span>▤</span>Links</button><button class="navitem" data-page="categories" onclick="showPage('categories')"><span>▦</span>Categories</button><button class="navitem" data-page="favorites" onclick="showPage('favorites')"><span>☆</span>Saved</button><button class="navitem" data-page="recent" onclick="showPage('recent')"><span>◷</span>Recent</button></div></nav>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><h2 id="modalTitle">Tambah link</h2><input id="editId" type="hidden"><div class="field"><label>Nama link</label><input id="fName" placeholder="Contoh: Formularium Nasional"></div><div class="field"><label>URL</label><input id="fUrl" type="url" placeholder="https://..."></div><div class="formrow"><div class="field"><label>Kategori</label><select id="fCat"></select></div><div class="field"><label>Tag (pisahkan koma)</label><input id="fTags" placeholder="referensi, klinis"></div></div><div class="field"><label>Catatan</label><textarea id="fNote" placeholder="Keterangan singkat atau cara penggunaan"></textarea></div><div class="sheetactions"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveLink()">Simpan link</button></div></div></div>
+<script>
+const seedCats=[{name:"Pelayanan Farmasi",icon:"💊"},{name:"Telaah Obat",icon:"🧪"},{name:"Rekam Medis",icon:"📋"},{name:"Logistik",icon:"📦"},{name:"PPRA & Mutu",icon:"🛡️"},{name:"Referensi Medis",icon:"📚"}];
+const seedLinks=[
+{name:"SIMRS / Sistem Informasi",url:"https://example.com",cat:"Pelayanan Farmasi",tags:["pelayanan","simrs"],note:"Ganti dengan alamat SIMRS rumah sakit."},
+{name:"Drug Interaction Checker",url:"https://www.drugs.com/drug_interactions.html",cat:"Telaah Obat",tags:["interaksi","klinis"],note:"Pemeriksaan awal interaksi; tetap verifikasi sumber klinis."},
+{name:"PubMed",url:"https://pubmed.ncbi.nlm.nih.gov/",cat:"Referensi Medis",tags:["jurnal","evidence"],note:"Pencarian literatur biomedis."},
+{name:"Google Scholar",url:"https://scholar.google.com/",cat:"Referensi Medis",tags:["jurnal"],note:"Pencarian artikel ilmiah."},
+{name:"E-Katalog",url:"https://e-katalog.lkpp.go.id/",cat:"Logistik",tags:["pengadaan","logistik"],note:"Portal katalog elektronik."},
+{name:"Medication Safety",url:"https://www.who.int/teams/integrated-health-services/patient-safety",cat:"PPRA & Mutu",tags:["patient safety","mutu"],note:"Referensi keselamatan pasien WHO."}
+];
+let cats=JSON.parse(localStorage.getItem("pw_cats")||"null")||seedCats;
+let links=JSON.parse(localStorage.getItem("pw_links")||"null")||seedLinks.map((x,i)=>({...x,id:i+1,fav:i===1||i===2,used:0}));
+let history=JSON.parse(localStorage.getItem("pw_history")||"[]"), activeFilter="Semua";
+function persist(){localStorage.setItem("pw_cats",JSON.stringify(cats));localStorage.setItem("pw_links",JSON.stringify(links));localStorage.setItem("pw_history",JSON.stringify(history))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(p).classList.add("active");document.querySelectorAll(".navitem").forEach(x=>x.classList.toggle("active",x.dataset.page===p));renderLinks();window.scrollTo(0,0)}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("pw_dark",document.body.classList.contains("dark"))}
+if(localStorage.getItem("pw_dark")==="true")document.body.classList.add("dark");
+function catIcon(n){return (cats.find(c=>c.name===n)||{}).icon||"🔗"}
+function card(x){return `<article class="linkcard"><div class="linktop"><div><div class="linktitle">${esc(x.name)}</div><div class="linkdesc">${esc(x.cat)}</div></div><button class="star" onclick="favorite(${x.id})">${x.fav?"★":"☆"}</button></div><div class="linkdesc">${esc(x.note)}</div>${(x.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}<div class="cardfoot"><button class="smallbtn" onclick="openLink(${x.id})">↗ Buka link</button><span><button class="smallbtn" onclick="editLink(${x.id})">Edit</button><button class="smallbtn" onclick="deleteLink(${x.id})">Hapus</button></span></div></article>`}
+function list(el,arr){document.getElementById(el).innerHTML=arr.length?arr.map(card).join(""):'<div class="empty">Belum ada link di sini.</div>'}
+function filters(el){document.getElementById(el).innerHTML=["Semua",...cats.map(c=>c.name)].map(c=>`<button class="chip ${activeFilter===c?"active":""}" onclick="setFilter('${esc(c)}')">${esc(c)}</button>`).join("")}
+function setFilter(c){activeFilter=c;renderLinks()}
+function renderLinks(){
+let q=((document.getElementById("search")||{}).value||"").toLowerCase(),q2=((document.getElementById("allSearch")||{}).value||"").toLowerCase();let term=q||q2;
+let arr=links.filter(x=>(activeFilter==="Semua"||x.cat===activeFilter)&&[x.name,x.cat,x.note,(x.tags||[]).join(" ")].join(" ").toLowerCase().includes(term));
+document.getElementById("totalCount").textContent=links.length;document.getElementById("favCount").textContent=links.filter(x=>x.fav).length;document.getElementById("catCount").textContent=cats.length;
+document.getElementById("quickCats").innerHTML=cats.slice(0,6).map(c=>`<button class="tile" onclick="activeFilter='${esc(c.name)}';showPage('links')"><span class="emoji">${c.icon}</span><b>${esc(c.name)}</b><small>${links.filter(x=>x.cat===c.name).length} links</small></button>`).join("");
+document.getElementById("categoryGrid").innerHTML=cats.map(c=>`<button class="tile" onclick="activeFilter='${esc(c.name)}';showPage('links')"><span class="emoji">${c.icon}</span><b>${esc(c.name)}</b><small>${links.filter(x=>x.cat===c.name).length} links</small></button>`).join("");
+filters("dashFilters");filters("allFilters");list("dashLinks",arr.slice(0,4));list("allLinks",arr);list("favoriteLinks",links.filter(x=>x.fav));list("recentLinks",history.slice(0,2).map(id=>links.find(x=>x.id===id)).filter(Boolean));list("historyLinks",history.map(id=>links.find(x=>x.id===id)).filter(Boolean));
+}
+function openModal(x){document.getElementById("modal").classList.add("show");document.getElementById("modalTitle").textContent=x?"Edit link":"Tambah link";document.getElementById("editId").value=x?x.id:"";document.getElementById("fName").value=x?.name||"";document.getElementById("fUrl").value=x?.url||"";document.getElementById("fTags").value=(x?.tags||[]).join(", ");document.getElementById("fNote").value=x?.note||"";document.getElementById("fCat").innerHTML=cats.map(c=>`<option ${x?.cat===c.name?"selected":""}>${esc(c.name)}</option>`).join("")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function saveLink(){let id=Number(document.getElementById("editId").value),name=document.getElementById("fName").value.trim(),url=document.getElementById("fUrl").value.trim();if(!name||!url){alert("Nama dan URL wajib diisi.");return}try{new URL(url)}catch(e){alert("URL harus lengkap, contoh https://...");return}let obj={id:id||Date.now(),name,url,cat:document.getElementById("fCat").value,tags:document.getElementById("fTags").value.split(",").map(s=>s.trim()).filter(Boolean),note:document.getElementById("fNote").value.trim(),fav:false,used:0};if(id){let old=links.find(x=>x.id===id);obj.fav=old.fav;obj.used=old.used;links=links.map(x=>x.id===id?obj:x)}else links.unshift(obj);persist();closeModal();renderLinks()}
+function editLink(id){openModal(links.find(x=>x.id===id))}
+function deleteLink(id){if(confirm("Hapus link ini?")){links=links.filter(x=>x.id!==id);history=history.filter(x=>x!==id);persist();renderLinks()}}
+function favorite(id){let x=links.find(x=>x.id===id);x.fav=!x.fav;persist();renderLinks()}
+function openLink(id){let x=links.find(x=>x.id===id);x.used=(x.used||0)+1;history=[id,...history.filter(i=>i!==id)].slice(0,30);persist();renderLinks();window.open(x.url,"_blank","noopener")}
+function addCategory(){let n=prompt("Nama kategori baru:");if(!n||!n.trim())return;if(cats.some(c=>c.name.toLowerCase()===n.trim().toLowerCase())){alert("Kategori sudah ada.");return}cats.push({name:n.trim(),icon:"📁"});persist();renderLinks()}
+function exportData(){let blob=new Blob([JSON.stringify({cats,links,history},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pharmacy-workspace-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.links)||!Array.isArray(d.cats))throw 0;cats=d.cats;links=d.links;history=d.history||[];persist();renderLinks();alert("Import berhasil.")}catch(err){alert("File backup tidak valid.")}};r.readAsText(f)}
+renderLinks();
+</script></body></html>'''
+path = Path("/mnt/data/pharmacy_workspace_prototype.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size} bytes)")
